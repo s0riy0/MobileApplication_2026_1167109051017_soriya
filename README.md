@@ -5,6 +5,6 @@
 
 **View Webpages (GitHub Pages Shortcuts)**
 Please adjust your browser size to 414 px x 720 px.**
-- **View demo ProfileApp** https://s0riy0.github.io/MobileApplication_2026_1167109051017_soriya/myprofil/
-
-- **View demo Uniqlo App** https://s0riy0.github.io/MobileApplication_2026_1167109051017_soriya/uniqlo
+ **Assignments 1.View demo ProfileApp** https://s0riy0.github.io/MobileApplication_2026_1167109051017_soriya/myprofil/
+ 
+ **Assignments 2.View demo Uniqlo App** https://s0riy0.github.io/MobileApplication_2026_1167109051017_soriya/uniqlo
