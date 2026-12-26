@@ -3,5 +3,7 @@
 - **Major:** Computer Science, Rajamangala University of Technology Thanyaburi (RMUTT)
 
 **View Webpages (GitHub Pages Shortcuts)**
+Please adjust your browser size to 414 px x 720 px.**
+- **View demo ProfileApp** https://s0riy0.github.io/MobileApplication_2026_1167109051017_soriya/myprofil/
 
-- **View demo web app** https://s0riy0.github.io/MobileApplication_2026_1167109051017_soriya/uniqlo
+- **View demo Uniqlo App** https://s0riy0.github.io/MobileApplication_2026_1167109051017_soriya/uniqlo
