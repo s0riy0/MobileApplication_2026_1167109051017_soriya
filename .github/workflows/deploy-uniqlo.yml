@@ -1,10 +1,11 @@
-name: Deploy Uniqlo demo
+name: Deploy Flutter apps
 
 on:
   push:
     branches: [main]
     paths:
       - "uniqlo/**"
+      - "myProfil/myprofil/**"
       - ".github/workflows/deploy-uniqlo.yml"
   workflow_dispatch:
 
@@ -27,15 +28,25 @@ jobs:
         with:
           channel: stable
 
-      - name: Build Flutter web
+      - name: Build Uniqlo
         working-directory: uniqlo
         run: |
           flutter pub get
-          flutter build web --release --base-href /MobileApplication_2026_1167109051017_soriya/
+          flutter build web --release \
+            --base-href /MobileApplication_2026_1167109051017_soriya/uniqlo/ \
+            --output ../deploy/uniqlo
+
+      - name: Build My Profile
+        working-directory: myProfil/myprofil
+        run: |
+          flutter pub get
+          flutter build web --release \
+            --base-href /MobileApplication_2026_1167109051017_soriya/myprofil/ \
+            --output ../../deploy/myprofil
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: uniqlo/build/web
+          path: deploy
 
   deploy:
     environment:
