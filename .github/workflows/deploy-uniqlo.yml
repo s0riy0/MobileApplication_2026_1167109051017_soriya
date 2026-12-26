@@ -31,7 +31,7 @@ jobs:
         working-directory: uniqlo
         run: |
           flutter pub get
-          flutter build web --release --base-href /MobileApplication_2026_1167109051017_soriya/uniqlo/
+          flutter build web --release --base-href /MobileApplication_2026_1167109051017_soriya/
 
       - uses: actions/upload-pages-artifact@v3
         with:
