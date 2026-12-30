@@ -1,23 +1,331 @@
+import 'package:flutter/material.dart';
+
+class UniqloCategory {
+  final String name;
+  final String imageUrl;
+
+  const UniqloCategory({
+    required this.name,
+    required this.imageUrl,
+  });
+
+  static const List<UniqloCategory> categories = [
+    UniqloCategory(
+      name: 'T-Shirts & Sweats',
+      imageUrl: 'assets/images/airism_oversized_tshirt.jpg',
+    ),
+    UniqloCategory(
+      name: 'Tank Tops',
+      imageUrl: 'assets/images/tank_top_burgundy.jpg',
+    ),
+    UniqloCategory(
+      name: 'Shirts & Blouses',
+      imageUrl: 'assets/images/oxford_shirt.jpg',
+    ),
+    UniqloCategory(
+      name: 'Sweaters & Cardigans',
+      imageUrl: 'assets/images/fleece_full_zip_jacket.jpg',
+    ),
+    UniqloCategory(
+      name: 'Bottoms',
+      imageUrl: 'assets/images/wide_fit_cargo_pants.jpg',
+    ),
+    UniqloCategory(
+      name: 'Shorts & Culottes',
+      imageUrl: 'assets/images/wide_fit_cargo_pants.jpg',
+    ),
+    UniqloCategory(
+      name: 'Jeans',
+      imageUrl: 'assets/images/wide_fit_cargo_pants.jpg',
+    ),
+    UniqloCategory(
+      name: 'Outerwear',
+      imageUrl: 'assets/images/ultra_light_down_jacket.jpg',
+    ),
+    UniqloCategory(
+      name: 'Dresses & Skirts',
+      imageUrl: 'assets/images/hero_bratop.jpg',
+    ),
+  ];
+}
+
 class Uniqlo {
-  String imageUrl;
-  String imgLabel;
+  final String id;
+  final String imageUrl;
+  final String imgLabel;
+  final String category;
+  final String gender;
+  final int price;
+  final String description;
+  final List<Color> colors;
+  final bool isNew;
+  final double rating;
+  final int reviewCount;
 
-  Uniqlo(this.imageUrl, this.imgLabel);
+  const Uniqlo(
+    this.imageUrl,
+    this.imgLabel, {
+    required this.id,
+    required this.category,
+    required this.gender,
+    required this.price,
+    required this.description,
+    this.colors = const [Color(0xFF1F1F1F), Color(0xFFFFFFFF)],
+    this.isNew = false,
+    this.rating = 4.7,
+    this.reviewCount = 120,
+  });
 
-  static List<Uniqlo> samples = [
+  String get formattedPrice => 'THB $price';
+
+  static const List<Uniqlo> samples = [
     Uniqlo(
       'assets/images/airism_oversized_tshirt.jpg',
       'AIRism Cotton Oversized T-Shirt',
+      id: 'uq-01',
+      category: 'T-Shirts & Sweats',
+      gender: 'ผู้ชาย',
+      price: 590,
+      description: 'เสื้อยืดทรงหลวมเนื้อผ้า AIRism สัมผัสเย็นสบายตลอดวัน',
+      colors: [Color(0xFFFFFFFF), Color(0xFF1E1E1E), Color(0xFF6B705C)],
+      isNew: true,
+      rating: 4.9,
+      reviewCount: 412,
     ),
-    Uniqlo('assets/images/oxford_shirt.jpg', 'Oxford Slim Fit Shirt'),
+    Uniqlo(
+      'assets/images/tank_top_burgundy.jpg',
+      'Ribbed Bra Sleeveless Top',
+      id: 'uq-02',
+      category: 'Tank Tops',
+      gender: 'ผู้หญิง',
+      price: 790,
+      description: 'บราท็อปแขนกุดผ้าร่อง กระชับทรงสวย ใส่สบายไม่ต้องง้อบรา',
+      colors: [Color(0xFF5C1E2B), Color(0xFF1B2436), Color(0xFFFFFFFF)],
+      isNew: true,
+      rating: 4.8,
+      reviewCount: 325,
+    ),
+    Uniqlo(
+      'assets/images/oxford_shirt.jpg',
+      'Oxford Slim Fit Shirt',
+      id: 'uq-03',
+      category: 'Shirts & Blouses',
+      gender: 'ผู้ชาย',
+      price: 990,
+      description: 'เสื้อเชิ้ตอ็อกซ์ฟอร์ดทรงสลิม เนื้อผ้าคอตตอนทอแน่นอยู่ทรง',
+      colors: [Color(0xFF9FBCE0), Color(0xFFFFFFFF), Color(0xFF2B3A4A)],
+      rating: 4.7,
+      reviewCount: 289,
+    ),
     Uniqlo(
       'assets/images/ultra_light_down_jacket.jpg',
       'Ultra Light Down Jacket',
+      id: 'uq-04',
+      category: 'Outerwear',
+      gender: 'ผู้ชาย',
+      price: 2490,
+      description: 'แจ็คเก็ตขนเป็ดน้ำหนักเบาเป็นพิเศษ พับเก็บพกพาสะดวก กันละอองน้ำ',
+      colors: [Color(0xFF1F2022), Color(0xFF394352), Color(0xFF5B6350)],
+      rating: 4.9,
+      reviewCount: 688,
     ),
-    Uniqlo('assets/images/wide_fit_cargo_pants.jpg', 'Wide Fit Cargo Pants'),
+    Uniqlo(
+      'assets/images/wide_fit_cargo_pants.jpg',
+      'Wide Fit Cargo Pants',
+      id: 'uq-05',
+      category: 'Bottoms',
+      gender: 'ผู้ชาย',
+      price: 1290,
+      description: 'กางเกงคาร์โก้ทรงหลวม กระเป๋าข้างใช้งานได้จริง ปรับปลายขาได้',
+      colors: [Color(0xFF6B705C), Color(0xFF2C2C2C), Color(0xFFCBBBA0)],
+      rating: 4.7,
+      reviewCount: 295,
+    ),
     Uniqlo(
       'assets/images/fleece_full_zip_jacket.jpg',
       'Fleece Full-Zip Jacket',
+      id: 'uq-06',
+      category: 'Outerwear',
+      gender: 'ผู้หญิง',
+      price: 990,
+      description: 'เสื้อแจ็คเก็ตผ้าฟลีซซิปหน้า อบอุ่น นุ่มสบาย เหมาะกับทุกกิจกรรม',
+      colors: [Color(0xFFE7DFCF), Color(0xFF2B2D2F), Color(0xFF566253)],
+      isNew: true,
+      rating: 4.8,
+      reviewCount: 421,
+    ),
+    Uniqlo(
+      'assets/images/hero_bratop.jpg',
+      'AIRism Bra Tank Top',
+      id: 'uq-07',
+      category: 'Tank Tops',
+      gender: 'ผู้หญิง',
+      price: 790,
+      description: 'บราท็อปผ้า AIRism ระบายอากาศดีเยี่ยม ทรงสวยใส่สบายตลอดวัน',
+      colors: [Color(0xFF1B2436), Color(0xFFFFFFFF), Color(0xFF5C1E2B)],
+      isNew: true,
+      rating: 4.9,
+      reviewCount: 486,
+    ),
+    Uniqlo(
+      'assets/images/airism_oversized_tshirt.jpg',
+      'Supima Cotton Crew Neck T-Shirt',
+      id: 'uq-08',
+      category: 'T-Shirts & Sweats',
+      gender: 'ผู้หญิง',
+      price: 390,
+      description: 'เสื้อยืดคอกลมผ้าคอตตอน Supima 100% สัมผัสนุ่มเรียบเนียนเป็นพิเศษ',
+      colors: [Color(0xFFFFFFFF), Color(0xFFD8D8D8), Color(0xFF1F1F1F)],
+      rating: 4.8,
+      reviewCount: 530,
+    ),
+    Uniqlo(
+      'assets/images/oxford_shirt.jpg',
+      'Extra Fine Cotton Broadcloth Shirt',
+      id: 'uq-09',
+      category: 'Shirts & Blouses',
+      gender: 'ผู้หญิง',
+      price: 990,
+      description: 'เสื้อเชิ้ตผ้าคอตตอนเนื้อละเอียด เงางามเล็กน้อย ดูดีในทุกโอกาส',
+      colors: [Color(0xFF9FBCE0), Color(0xFFFFFFFF), Color(0xFFF3C6C6)],
+      rating: 4.6,
+      reviewCount: 187,
+    ),
+    Uniqlo(
+      'assets/images/fleece_full_zip_jacket.jpg',
+      'Soufflé Yarn Zip Cardigan',
+      id: 'uq-10',
+      category: 'Sweaters & Cardigans',
+      gender: 'ผู้หญิง',
+      price: 990,
+      description: 'เสื้อคาร์ดิแกนซิปหน้าสัมผัสนุ่มฟู น้ำหนักเบาไม่ระคายเคืองผิว',
+      colors: [Color(0xFFE7DFCF), Color(0xFFB6CCE8), Color(0xFF3E4145)],
+      isNew: true,
+      rating: 4.8,
+      reviewCount: 198,
+    ),
+    Uniqlo(
+      'assets/images/wide_fit_cargo_pants.jpg',
+      'Pleated Wide Pants',
+      id: 'uq-11',
+      category: 'Bottoms',
+      gender: 'ผู้หญิง',
+      price: 1290,
+      description: 'กางเกงขากว้างทรงสวยทิ้งตัวดี ใส่ได้ทั้งลุคทำงานและลำลอง',
+      colors: [Color(0xFF6B705C), Color(0xFF1F1F1F), Color(0xFFD5CCB8)],
+      rating: 4.9,
+      reviewCount: 510,
+    ),
+    Uniqlo(
+      'assets/images/wide_fit_cargo_pants.jpg',
+      'Smart Ankle Cargo Pants',
+      id: 'uq-12',
+      category: 'Bottoms',
+      gender: 'ผู้ชาย',
+      price: 1290,
+      description: 'กางเกงทรงสอบความยาวข้อเท้า ยืดหยุ่นคล่องตัว ใส่ได้ทุกโอกาส',
+      colors: [Color(0xFF6B705C), Color(0xFF2D3138), Color(0xFF7D7B78)],
+      rating: 4.8,
+      reviewCount: 342,
+    ),
+    Uniqlo(
+      'assets/images/tank_top_burgundy.jpg',
+      'AIRism Bra Camisole',
+      id: 'uq-13',
+      category: 'Tank Tops',
+      gender: 'ผู้หญิง',
+      price: 790,
+      description: 'เสื้อบราท็อปผ้า AIRism แห้งไว ระบายอากาศดีเยี่ยม',
+      colors: [Color(0xFF5C1E2B), Color(0xFFE6DDD5), Color(0xFF1E1E1E)],
+      rating: 4.8,
+      reviewCount: 244,
+    ),
+    Uniqlo(
+      'assets/images/ultra_light_down_jacket.jpg',
+      'Blocktech Parka',
+      id: 'uq-14',
+      category: 'Outerwear',
+      gender: 'ผู้ชาย',
+      price: 1990,
+      description: 'เสื้อพาร์กากันลมกันฝน น้ำหนักเบา สวมใส่ง่ายสำหรับกิจกรรมกลางแจ้ง',
+      colors: [Color(0xFF1F2022), Color(0xFF4C6A92), Color(0xFFD9C7A7)],
+      rating: 4.8,
+      reviewCount: 156,
+    ),
+    Uniqlo(
+      'assets/images/airism_oversized_tshirt.jpg',
+      'Dry-EX Crew Neck T-Shirt',
+      id: 'uq-15',
+      category: 'T-Shirts & Sweats',
+      gender: 'ผู้ชาย',
+      price: 590,
+      description: 'เสื้อยืดแห้งไวเป็นพิเศษ ระบายเหงื่อได้ดีเยี่ยมสำหรับวันแอคทีฟ',
+      colors: [Color(0xFFFFFFFF), Color(0xFF2B2D2F), Color(0xFF4C6A92)],
+      rating: 4.7,
+      reviewCount: 218,
+    ),
+    Uniqlo(
+      'assets/images/oxford_shirt.jpg',
+      'Cotton Linen Relaxed Shirt',
+      id: 'uq-16',
+      category: 'Shirts & Blouses',
+      gender: 'ผู้หญิง',
+      price: 990,
+      description: 'เสื้อเชิ้ตผ้าคอตตอนผสมลินินทรงหลวม ระบายความร้อนได้ดี',
+      colors: [Color(0xFF9FBCE0), Color(0xFFFFFFFF), Color(0xFFEADBC8)],
+      isNew: true,
+      rating: 4.7,
+      reviewCount: 134,
+    ),
+    Uniqlo(
+      'assets/images/fleece_full_zip_jacket.jpg',
+      'Fluffy Yarn Fleece Jacket',
+      id: 'uq-17',
+      category: 'Sweaters & Cardigans',
+      gender: 'เด็ก',
+      price: 890,
+      description: 'เสื้อแจ็คเก็ตผ้าฟลีซขนนุ่ม ให้ความอบอุ่นสบายสำหรับเด็ก',
+      colors: [Color(0xFFE7DFCF), Color(0xFFB6CCE8), Color(0xFF3E4145)],
+      rating: 4.8,
+      reviewCount: 112,
+    ),
+    Uniqlo(
+      'assets/images/wide_fit_cargo_pants.jpg',
+      'Parachute Cargo Pants',
+      id: 'uq-18',
+      category: 'Shorts & Culottes',
+      gender: 'เด็ก',
+      price: 790,
+      description: 'กางเกงพาราชูตน้ำหนักเบา ปรับปลายขาได้ คล่องตัวทุกการเคลื่อนไหว',
+      colors: [Color(0xFF6B705C), Color(0xFF2C2C2C), Color(0xFFCBBBA0)],
+      isNew: true,
+      rating: 4.6,
+      reviewCount: 89,
+    ),
+    Uniqlo(
+      'assets/images/hero_bratop.jpg',
+      'White Wide Straight Jeans',
+      id: 'uq-19',
+      category: 'Jeans',
+      gender: 'ผู้หญิง',
+      price: 1490,
+      description: 'กางเกงยีนส์สีขาวทรงตรงขากว้าง เอวสูง แมตช์ง่ายกับทุกลุค',
+      colors: [Color(0xFFFFFFFF), Color(0xFF7B9AB8), Color(0xFF202020)],
+      rating: 4.9,
+      reviewCount: 405,
+    ),
+    Uniqlo(
+      'assets/images/ultra_light_down_jacket.jpg',
+      'Kids Ultra Light Down Jacket',
+      id: 'uq-20',
+      category: 'Outerwear',
+      gender: 'เด็กอ่อน',
+      price: 1290,
+      description: 'แจ็คเก็ตขนเป็ดน้ำหนักเบาสำหรับเด็กเล็ก พกพาง่าย อบอุ่นกำลังดี',
+      colors: [Color(0xFF1F2022), Color(0xFF4C6A92), Color(0xFFD9C7A7)],
+      isNew: true,
+      rating: 4.8,
+      reviewCount: 94,
     ),
   ];
 }
